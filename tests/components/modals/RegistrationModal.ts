@@ -1,17 +1,17 @@
 import { type Locator, type Page } from '@playwright/test';
 import { BaseModal } from './BaseModal';
 
-/**
- * Component Object модалки реєстрації `.modal-registration`.
- *
- * TODO (студент): скелет за аналогією до LoginModal.
- * Локатори вже є — допишіть:
- *   - selectRole('Відвідувач' | 'Керівник')
- *   - fillRegistrationForm({ lastName, firstName, phone, email, password, confirm })
- *   - submit()
- * Далі підключіть у HomePage композицією (замість getRegistration* локаторів на сторінці).
- */
-export class RegistrationModal extends BaseModal {
+export type RegistrationRole = 'Відвідувач' | 'Керівник';
+
+export interface RegistrationFormData {
+  lastName: string;
+  firstName: string;
+  phone: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+  export class RegistrationModal extends BaseModal {
   public readonly TITLE = 'Реєстрація' as const;
   public readonly SUBTITLE = 'Приєднуйтесь до ініціативи «Навчай українською»' as const;
   public readonly SUBMIT_LABEL = 'Зареєструватися' as const;
@@ -43,7 +43,23 @@ export class RegistrationModal extends BaseModal {
     this.submitButton = this.root.getByRole('button', { name: this.SUBMIT_LABEL, exact: true });
   }
 
-  // TODO (студент): додати методи selectRole / fillRegistrationForm / submit.
+  async selectRole(role: RegistrationRole): Promise<void> {
+    const roleOption = role === 'Відвідувач' ? this.visitorRoleOption : this.managerRoleOption;
+    await roleOption.click();
+  }
+
+  async fillRegistrationForm(data: RegistrationFormData): Promise<void> {
+    await this.lastNameInput.fill(data.lastName);
+    await this.firstNameInput.fill(data.firstName);
+    await this.phoneInput.fill(data.phone);
+    await this.emailInput.fill(data.email);
+    await this.passwordInput.fill(data.password);
+    await this.confirmPasswordInput.fill(data.confirmPassword);
+  }
+
+  async submitForm(): Promise<void> {
+    await this.submitButton
+  }
 
   getTitleLocator(): Locator {
     return this.title;

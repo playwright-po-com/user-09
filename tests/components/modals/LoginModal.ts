@@ -1,10 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import { BaseModal } from './BaseModal';
 
-/**
- * Component Object модалки входу `.modal-login`.
- * Еталон "component modal" — приклад, який HomePage тримає в собі (композиція).
- */
 export class LoginModal extends BaseModal {
   public readonly TITLE = 'Вхід' as const;
   public readonly SUBTITLE = 'Раді вас бачити знову на платформі' as const;

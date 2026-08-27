@@ -1,16 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import { BaseComponent } from '../../pages/base/BaseComponent';
 
-/**
- * Базовий Component Object для Ant Design модалок.
- *
- * Показує ДВІ речі одночасно:
- * - успадкування: конкретні модалки (LoginModal, RegistrationModal) наслідують цей клас;
- * - композицію: сторінка (HomePage) містить такі модалки як свої поля.
- *
- * `root` — це корінь конкретної модалки (`.modal-login`, `.modal-registration`).
- * Усі локатори всередині модалки шукаємо від `this.root`, а не від усієї сторінки.
- */
 export abstract class BaseModal extends BaseComponent {
   protected readonly closeButton: Locator;
 

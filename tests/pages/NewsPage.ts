@@ -2,6 +2,7 @@ import { type Page, type Locator } from '@playwright/test';
 import { NewsList } from '../components/news/NewsList';
 import { ROUTES } from '../config/app.config';
 import { PaginatedListPage } from './base/PaginatedListPage';
+
 export class NewsPage extends PaginatedListPage {
   private readonly newsList: NewsList;
   private readonly pageTitle: Locator;

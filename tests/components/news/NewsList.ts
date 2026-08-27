@@ -2,14 +2,6 @@ import { type Locator, type Page } from '@playwright/test';
 import { BaseComponent } from '../../pages/base/BaseComponent';
 import { NewsCard } from './NewsCard';
 
-/**
- * TODO (студент): список новин на `/news`.
- * Орієнтир: `ClubList` + `NewsCard`.
- *
- * Підказки з DOM:
- * - контейнер контенту: `.news-content`
- * - картки: `#newsContainer`
- */
 export class NewsList extends BaseComponent {
   private readonly newsCards: Locator;
 
@@ -17,8 +9,6 @@ export class NewsList extends BaseComponent {
     super(page, page.locator('.news-content'));
 
     this.newsCards = this.root.locator('#newsContainer');
-    // TODO: задати root (напр. `.news-content`), картки `#newsContainer`
-    // TODO: waitForLoaded() / getFirstCard() / getCardByTitle(title)
   }
 
   async waitForLoaded(): Promise<void> {
